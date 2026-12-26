@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+*.prof
+*.etl
+*.trace/
+perf.data*
