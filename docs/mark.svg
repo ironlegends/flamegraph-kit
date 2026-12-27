@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Flamegraph Kit">
-  <rect x="0" y="0" width="128" height="128" rx="26" fill="#221f1b"/>
-  <rect x="18" y="94" width="92" height="13" rx="3" fill="#ff592b"/>
-  <rect x="18" y="76" width="54" height="13" rx="3" fill="#ff7840"/>
-  <rect x="77" y="76" width="33" height="13" rx="3" fill="#ff592b"/>
-  <rect x="24" y="58" width="23" height="13" rx="3" fill="#ffac4d"/>
-  <rect x="52" y="58" width="38" height="13" rx="3" fill="#ff9147"/>
-  <rect x="52" y="40" width="30" height="13" rx="3" fill="#ffc35c"/>
-  <rect x="57" y="22" width="14" height="13" rx="3" fill="#ffe19a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" role="img" aria-label="Flamegraph Kit">
+  <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0">
+    <stop stop-color="#ec3018"/>
+    <stop offset=".4" stop-color="#ff7620"/>
+    <stop offset=".7" stop-color="#ffc432"/>
+    <stop offset="1" stop-color="#fff3ae"/>
+  </linearGradient>
+  <rect width="42" height="42" rx="8" fill="#0f0d0c"/>
+  <path transform="translate(3 3)" fill="url(#fire)" d="M1 27h34v6H1zM1 19h17v6H1zM20 19h15v6H20zM6 11h12v6H6zM20 11h7v6h-7zM12 3h6v6h-6z"/>
 </svg>
