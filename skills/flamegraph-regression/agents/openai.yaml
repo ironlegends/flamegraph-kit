@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flamegraph Regression"
+  short_description: "Check equivalence and performance budgets"
+  default_prompt: "Use $flamegraph-regression to check equivalence and performance budgets."

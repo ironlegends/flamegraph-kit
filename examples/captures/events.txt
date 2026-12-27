@@ -1,0 +1,9 @@
+(root);(program) 1
+(root);(anonymous);executeUserEntryPoint;resolveMainPath;(anonymous);toRealPath;realpathSync;splitRoot;SideEffectFreeRegExpPrototypeExec;getInternalGlobal;runInNewContext;createContext 1
+(root);(anonymous);executeUserEntryPoint;wrapModuleLoad;(anonymous);(anonymous);(anonymous);(anonymous);(anonymous);require;(anonymous);wrapModuleLoad;(anonymous);loadBuiltinWithHooks;loadBuiltinModule;compileForPublicLoader;compileForInternalLoader;(anonymous);requireBuiltin;compileForInternalLoader;(anonymous);requireBuiltin;compileForInternalLoader;(anonymous);requireBuiltin;compileForInternalLoader;(anonymous);refresh;getStderr;createWritableStdioStream;requireBuiltin;compileForInternalLoader;(anonymous);requireBuiltin;compileForInternalLoader;(anonymous);requireBuiltin;compileForInternalLoader 1
+(root);(anonymous);executeUserEntryPoint;wrapModuleLoad;(anonymous);(anonymous);(anonymous);(anonymous);(anonymous);require;(anonymous);wrapModuleLoad;(anonymous);loadBuiltinWithHooks;loadBuiltinModule;compileForPublicLoader;compileForInternalLoader;(anonymous);requireBuiltin;compileForInternalLoader;(anonymous);requireBuiltin;compileForInternalLoader;(anonymous);requireBuiltin;compileForInternalLoader;(anonymous);refresh;getStderr;createWritableStdioStream;Socket;Duplex;WritableState;getHighWaterMark 1
+(root);(anonymous);executeUserEntryPoint;wrapModuleLoad;(anonymous);(anonymous);(anonymous);(anonymous);(anonymous);run;observe;deepStrictEqual;isDeepStrictEqual;detectCycles;innerDeepEqual 1
+(root);(anonymous);executeUserEntryPoint;wrapModuleLoad;(anonymous);(anonymous);(anonymous);(anonymous);(anonymous);run;observe;repeated 236
+(root);(garbage collector) 6
+(root);(anonymous);executeUserEntryPoint;wrapModuleLoad;(anonymous);(anonymous);(anonymous);(anonymous);(anonymous);run;observe;get 1
+(root);(idle) 1

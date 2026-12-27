@@ -103,6 +103,14 @@ def compare(data):
         "warnings": warnings,
         "p95": None,
     }
+    if "peak_bytes" in data:
+        peaks = data["peak_bytes"]
+        require(
+            isinstance(peaks, dict)
+            and all(type(peaks.get(k)) is int and peaks[k] >= 0 for k in ("A", "B")),
+            "Expected nonnegative integer peak bytes for A and B",
+        )
+        out["peak_bytes"] = {k: peaks[k] for k in ("A", "B")}
     for i, name in enumerate(("p50", "p95")):
         if i and (count < 100 or n < 8):
             continue

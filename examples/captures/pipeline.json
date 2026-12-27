@@ -1,0 +1,21 @@
+{
+  "rows": 20000,
+  "rounds": 8,
+  "memory_rounds": 1,
+  "wall": {
+    "unit": "elapsed ns",
+    "total": 30104300
+  },
+  "cpu": {
+    "unit": "CPU ns",
+    "total": 31250000
+  },
+  "memory": {
+    "unit": "live bytes",
+    "total": 1132961
+  },
+  "io": {
+    "unit": "logical bytes",
+    "total": 2560000
+  }
+}

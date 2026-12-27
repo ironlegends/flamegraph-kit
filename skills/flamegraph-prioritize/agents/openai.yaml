@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flamegraph Prioritize"
+  short_description: "Rank costs by recoverable time and usage"
+  default_prompt: "Use $flamegraph-prioritize to rank costs by recoverable time and usage."

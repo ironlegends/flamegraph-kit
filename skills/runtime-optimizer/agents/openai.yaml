@@ -1,4 +1,0 @@
-interface:
-  display_name: "Runtime Optimizer"
-  short_description: "Profile runtime hotspots and test performance trade-offs"
-  default_prompt: "Use $runtime-optimizer to rank runtime bottlenecks and verify a candidate against the baseline."

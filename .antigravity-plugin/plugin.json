@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "flamegraph-kit",
+  "version": "1.0.0",
+  "description": "Profile application workloads, rank bottlenecks, compare paired benchmarks and report regressions.",
+  "author": {
+    "name": "ironlegends"
+  },
+  "homepage": "https://github.com/ironlegends/flamegraph-kit",
+  "repository": "https://github.com/ironlegends/flamegraph-kit",
+  "license": "MIT",
+  "keywords": [
+    "profiling",
+    "flamegraph",
+    "benchmarking",
+    "performance"
+  ],
+  "displayName": "Flamegraph Kit",
+  "logo": "assets/icon.svg",
+  "suggestedPrompts": [
+    "Choose a profiler for a slow request and explain how to bound its overhead.",
+    "Rank the bottlenecks in a folded stack profile.",
+    "Check whether these paired timings support a speedup."
+  ]
+}

@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "skills" / "runtime-optimizer" / "scripts"
+SCRIPTS = ROOT / "skills" / "flamegraph-benchmark" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from paired import compare
 from workload import indexed, scan

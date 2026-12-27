@@ -1,0 +1,18 @@
+{
+  "name": "flamegraph-kit",
+  "icon": "./assets/icon.png",
+  "version": "1.0.0",
+  "description": "Profile application workloads, rank bottlenecks, compare paired benchmarks and report regressions.",
+  "author": {
+    "name": "ironlegends"
+  },
+  "homepage": "https://github.com/ironlegends/flamegraph-kit",
+  "repository": "https://github.com/ironlegends/flamegraph-kit",
+  "license": "MIT",
+  "keywords": [
+    "profiling",
+    "flamegraph",
+    "benchmarking",
+    "performance"
+  ]
+}

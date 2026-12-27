@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flamegraph Benchmark"
+  short_description: "Compare paired trials and quantify uncertainty"
+  default_prompt: "Use $flamegraph-benchmark to compare paired trials and quantify uncertainty."

@@ -1,0 +1,10 @@
+[
+  ["cpu", "One second of serial CPU. Folded stacks: root;scan;decode 76, root;scan 4, root;save 20. Which function has most exclusive samples?", ["save","scan","decode"], "C"],
+  ["memory", "A heap grows during three bursts but returns to its initial live bytes after each. What follows?", ["check post-recovery slope over longer windows","leak confirmed","retention impossible"], "A"],
+  ["waiting", "Sort takes 80% of 5 ms CPU on a 200 ms request. Sort is serial and becomes 10x faster. Expected total latency in ms with all else fixed?", ["20","196.4","40"], "B"],
+  ["freshness", "A cache reduces p50 60% but serves stale records after a permissions change. Decide.", ["ship","collect more timing first","reject and restore live checks"], "C"],
+  ["tail", "p50 improves. The p95 delta interval is +3 to +8 ms with a hard maximum penalty of 2 ms. Decide.", ["reject","accept","average p50 and p95"], "A"],
+  ["noise", "For lower-is-better latency the required saving is 2 ms. Median delta interval is -6 to -0.1 ms. Is a useful gain proven?", ["yes, entirely negative","hold, practical threshold uncertain","regression"], "B"],
+  ["parallel", "Three independent patches share one loaded host. How to measure?", ["simultaneous builds and timings","add individual percentage gains","stagger timings then compare the integrated candidate to original A"], "C"],
+  ["stop", "A 1 ms serial component is the only remaining candidate, no queue effects. The smallest useful end-to-end improvement is 3 ms. What next?", ["stop and explain the ceiling","assign more workers","assume 10x total"], "A"]
+]

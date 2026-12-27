@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flame Graph Profiler"
+  short_description: "Capture a local example or render folded application stacks"
+  default_prompt: "Use $flamegraph-profile to choose a measurement, render the stacks and explain the largest contributor."

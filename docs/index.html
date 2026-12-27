@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Profile a workload, rank the costs and test a change against latency and memory budgets. Explore a measured comparison.">
+  <title>Flamegraph Kit · Find the cost. Prove the fix.</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img width="36" height="36" src="mark.svg" alt="">Flamegraph Kit</a>
+  <nav><a href="https://github.com/ironlegends/flamegraph-kit/blob/main/docs/install.md">Install</a>
+  <a href="https://github.com/ironlegends/flamegraph-kit">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Find the cost.<br>Prove the fix.</h1>
+      <p>Trace a slow request to its bottleneck. Test a change against real workloads, tail latency and memory limits.</p>
+      <div class="command"><code>npx skills add ironlegends/flamegraph-kit -g</code><button id="copy" aria-label="Copy install command">Copy</button></div>
+    </div>
+    <img class="art" src="flame.svg" alt="Example call stacks with a wide scan under lookup. Illustration only.">
+  </section>
+  <section class="example">
+    <div class="head"><h2>Five benchmarks, three decisions</h2><a href="report.html">Open full report ↗</a></div>
+    <p>Compare three code changes across five workloads. Each trial checks the output before counting a win. A faster median can still break a memory or latency budget.</p>
+    <div class="controls" role="group" aria-label="Workload">
+      <button aria-pressed="true" data-case="events">1,024 events</button>
+      <button aria-pressed="false" data-case="io-large">4,096 records</button>
+      <button aria-pressed="false" data-case="io-small">16 records</button>
+      <button aria-pressed="false" data-case="batch">256 lookups</button>
+      <button aria-pressed="false" data-case="tiny">1 lookup</button>
+    </div>
+    <div class="result" aria-live="polite">
+      <div>
+        <div class="metric"><span id="baseline">Parse per category</span> <b id="scan">337.3 µs</b></div><div class="track"><div id="a"></div></div>
+        <div class="metric"><span id="candidate">Parse once per row</span> <b id="index">83.75 µs</b></div><div class="track"><div id="b"></div></div>
+      </div>
+      <div><strong id="gain">75.17% less time</strong><p id="detail">Pass on latency. Parsing each event once also cuts p95 from 386.4 to 116.8 µs.</p></div>
+    </div>
+    <p class="footnote">Median time per request · 20 paired blocks · 200 calls per method · Bars rescale within each workload.
+    <a href="https://github.com/ironlegends/flamegraph-kit/blob/main/examples/README.md">Read the experiments</a></p>
+    <div class="volume">
+      <label for="calls">Cumulative time for <select id="calls"><option value="10000">10,000 calls</option><option value="100000">100,000 calls</option><option value="1000000">1,000,000 calls</option></select></label>
+      <b id="saving" aria-live="polite">2.593 s saved</b>
+      <p id="method">Separate timed run · 10,000 calls per method.</p>
+    </div>
+    <noscript>For one lookup, the median rises from 15.0 to 25.7 µs. All five scenarios are in the full report.</noscript>
+  </section>
+  <section class="example">
+    <div class="head"><h2>Read the profile</h2><a href="events.svg">Open V8 CPU graph ↗</a></div>
+    <p>In the event reader, 236 of 249 CPU samples land in the loop that parses the same rows four times. The separate pipeline below shows where elapsed time goes when processing 20,000 integers over eight rounds.</p>
+    <a href="pipeline.svg"><img class="profile" src="pipeline.svg" alt="Elapsed time by phase. Sort took 13.53 ms, encoding took 9.31 ms and generation took 6.81 ms."></a>
+    <p>Sorting leads at 13.53 ms. Encoding follows at 9.31 ms. The pipeline read and wrote 2.56 MB in total. A separate snapshot found 1,132,961 live bytes in the three transformation stages.</p>
+    <a class="source" href="https://github.com/ironlegends/flamegraph-kit/tree/main/examples/captures">Inspect the recorded stacks ↗</a>
+  </section>
+</main>
+<footer><span>Flamegraph Kit · MIT</span><a href="https://github.com/ironlegends/flamegraph-kit/releases/latest">Download release ↗</a></footer>
+</body></html>

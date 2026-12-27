@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 424" role="img" aria-label="Flamegraph Kit — Find the cost. Prove the fix.">
+  <rect width="1220" height="424" rx="18" fill="#fff8ec"/>
+  <g font-family="Arial,Helvetica,sans-serif" font-weight="700" fill="#211f1b">
+    <rect x="54" y="48" width="41" height="41" rx="10"/>
+    <path d="M60 80H89M60 74H78M80 74H89M64 68H74M76 68H85M68 62H73" fill="none" stroke-width="4" stroke="#ff702e"/>
+    <text x="108" y="78" font-size="28" letter-spacing="-1">Flamegraph Kit</text>
+    <g font-size="82" letter-spacing="-5"><text x="50" y="224">Find the cost.</text><text x="50" y="308">Prove the fix.</text></g>
+  </g>
+  <g transform="translate(608 37) scale(.88)">
+  <g font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="600" fill="#fffdf7">
+    <rect x="1" y="382" width="646" height="22" rx="3" fill="#d6370c"/>
+    <rect x="1" y="358" width="507" height="22" rx="3" fill="#e8420e"/>
+    <rect x="510" y="358" width="137" height="22" rx="3" fill="#ed5311"/>
+    <rect x="1" y="334" width="382" height="22" rx="3" fill="#ed5311"/>
+    <rect x="385" y="334" width="123" height="22" rx="3" fill="#f36115"/>
+    <rect x="510" y="334" width="104" height="22" rx="3" fill="#ed5311"/>
+    <rect x="616" y="334" width="31" height="22" rx="3" fill="#ed5311"/>
+    <rect x="1" y="310" width="83" height="22" rx="3" fill="#f36115"/>
+    <rect x="86" y="310" width="242" height="22" rx="3" fill="#f46a17"/>
+    <rect x="330" y="310" width="53" height="22" rx="3" fill="#f36115"/>
+    <rect x="385" y="310" width="90" height="22" rx="3" fill="#f36115"/>
+    <rect x="477" y="310" width="31" height="22" rx="3" fill="#f46a17"/>
+    <rect x="510" y="310" width="104" height="22" rx="3" fill="#f36115"/>
+    <rect x="616" y="310" width="27" height="22" rx="3" fill="#f36115"/>
+    <rect x="1" y="286" width="45" height="22" rx="3" fill="#f46a17"/>
+    <rect x="51" y="286" width="33" height="22" rx="3" fill="#fa7a17"/>
+    <rect x="86" y="286" width="196" height="22" rx="3" fill="#f46a17"/>
+    <rect x="284" y="286" width="44" height="22" rx="3" fill="#f46a17"/>
+    <rect x="330" y="286" width="31" height="22" rx="3" fill="#fa7a17"/>
+    <rect x="385" y="286" width="90" height="22" rx="3" fill="#f46a17"/>
+    <rect x="510" y="286" width="72" height="22" rx="3" fill="#f46a17"/>
+    <rect x="584" y="286" width="27" height="22" rx="3" fill="#fa7a17"/>
+    <rect x="9" y="262" width="37" height="22" rx="3" fill="#fa7a17"/>
+    <rect x="53" y="262" width="30" height="22" rx="3" fill="#fb8520"/>
+    <rect x="86" y="262" width="148" height="22" rx="3" fill="#fa7a17"/>
+    <rect x="236" y="262" width="46" height="22" rx="3" fill="#fa7a17"/>
+    <rect x="284" y="262" width="38" height="22" rx="3" fill="#fb8520"/>
+    <rect x="385" y="262" width="43" height="22" rx="3" fill="#fa7a17"/>
+    <rect x="430" y="262" width="37" height="22" rx="3" fill="#fa7a17"/>
+    <rect x="510" y="262" width="46" height="22" rx="3" fill="#fb8520"/>
+    <rect x="559" y="262" width="23" height="22" rx="3" fill="#fa7a17"/>
+    <rect x="21" y="238" width="25" height="22" rx="3" fill="#fb8520"/>
+    <rect x="86" y="238" width="23" height="22" rx="3" fill="#ff9224"/>
+    <rect x="111" y="238" width="123" height="22" rx="3" fill="#fb8520"/>
+    <rect x="236" y="238" width="26" height="22" rx="3" fill="#fb8520"/>
+    <rect x="284" y="238" width="32" height="22" rx="3" fill="#ff9224"/>
+    <rect x="385" y="238" width="43" height="22" rx="3" fill="#fb8520"/>
+    <rect x="430" y="238" width="27" height="22" rx="3" fill="#fb8520"/>
+    <rect x="510" y="238" width="46" height="22" rx="3" fill="#ff9224"/>
+    <rect x="86" y="214" width="20" height="22" rx="3" fill="#ff9224"/>
+    <rect x="111" y="214" width="97" height="22" rx="3" fill="#ff9f28"/>
+    <rect x="210" y="214" width="24" height="22" rx="3" fill="#ff9224"/>
+    <rect x="236" y="214" width="23" height="22" rx="3" fill="#ff9224"/>
+    <rect x="284" y="214" width="24" height="22" rx="3" fill="#ff9f28"/>
+    <rect x="385" y="214" width="43" height="22" rx="3" fill="#ff9224"/>
+    <rect x="432" y="214" width="25" height="22" rx="3" fill="#ff9224"/>
+    <rect x="524" y="214" width="32" height="22" rx="3" fill="#ff9f28"/>
+    <rect x="111" y="190" width="80" height="22" rx="3" fill="#ff9f28"/>
+    <rect x="193" y="190" width="15" height="22" rx="3" fill="#ffad2e"/>
+    <rect x="210" y="190" width="22" height="22" rx="3" fill="#ff9f28"/>
+    <rect x="284" y="190" width="18" height="22" rx="3" fill="#ff9f28"/>
+    <rect x="385" y="190" width="30" height="22" rx="3" fill="#ffad2e"/>
+    <rect x="432" y="190" width="14" height="22" rx="3" fill="#ff9f28"/>
+    <rect x="524" y="190" width="20" height="22" rx="3" fill="#ff9f28"/>
+    <rect x="111" y="166" width="19" height="22" rx="3" fill="#ffad2e"/>
+    <rect x="132" y="166" width="59" height="22" rx="3" fill="#ffb936"/>
+    <rect x="210" y="166" width="11" height="22" rx="3" fill="#ffad2e"/>
+    <rect x="385" y="166" width="30" height="22" rx="3" fill="#ffad2e"/>
+    <rect x="524" y="166" width="17" height="22" rx="3" fill="#ffb936"/>
+    <rect x="111" y="142" width="12" height="22" rx="3" fill="#ffb936"/>
+    <rect x="132" y="142" width="44" height="22" rx="3" fill="#ffc242"/>
+    <rect x="178" y="142" width="13" height="22" rx="3" fill="#ffb936"/>
+    <rect x="385" y="142" width="23" height="22" rx="3" fill="#ffb936"/>
+    <rect x="132" y="118" width="25" height="22" rx="3" fill="#ffc242"/>
+    <rect x="159" y="118" width="15" height="22" rx="3" fill="#ffce56"/>
+    <rect x="385" y="118" width="18" height="22" rx="3" fill="#ffc242"/>
+    <rect x="134" y="94" width="23" height="22" rx="3" fill="#ffce56"/>
+    <rect x="388" y="94" width="10" height="22" rx="3" fill="#ffd368"/>
+    <rect x="134" y="70" width="16" height="22" rx="3" fill="#ffd368"/>
+    <rect x="134" y="46" width="11" height="22" rx="3" fill="#ffdd86"/>
+    <rect x="135" y="22" width="8" height="22" rx="3" fill="#ffe4a0"/>
+    <text x="9" y="398">main</text>
+    <text x="9" y="374">run_batch</text>
+    <text x="518" y="374">serialize</text>
+    <text x="9" y="350">lookup</text>
+    <text x="393" y="350">filter</text>
+    <text x="518" y="350">encode</text>
+    <text x="9" y="326">parse</text>
+    <text x="94" y="326">scan_keys</text>
+    <text x="393" y="326">accept</text>
+    <text x="518" y="326">pack</text>
+    <text x="94" y="302">contains</text>
+    <text x="94" y="278">compare</text>
+    <text x="119" y="254">int_eq</text>
+    <text x="119" y="230">read</text>
+    <text x="119" y="206">load</text>
+  </g>
+  </g>
+</svg>

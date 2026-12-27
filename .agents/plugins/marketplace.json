@@ -1,0 +1,20 @@
+{
+  "name": "flamegraph-kit-marketplace",
+  "interface": {
+    "displayName": "Flamegraph Kit"
+  },
+  "plugins": [
+    {
+      "name": "flamegraph-kit",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

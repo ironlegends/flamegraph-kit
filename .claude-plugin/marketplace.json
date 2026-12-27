@@ -1,0 +1,14 @@
+{
+  "name": "flamegraph-kit-marketplace",
+  "owner": {
+    "name": "ironlegends"
+  },
+  "plugins": [
+    {
+      "name": "flamegraph-kit",
+      "source": "./",
+      "description": "Profile application workloads, rank bottlenecks, compare paired benchmarks and report regressions."
+    }
+  ],
+  "description": "Skills for profiling workloads and verifying performance changes."
+}

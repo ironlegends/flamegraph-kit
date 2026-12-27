@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance comparison · Flamegraph Kit</title>
+<style>
+:root{--ink:#272620;--paper:#faf7ee;--muted:#645f53;--line:#d8d2c2;--ember:#ef622c;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main{width:min(1100px,92%);margin:auto;padding-bottom:3rem}
+header,.context,.counts{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header{padding:1.4rem 0;border-bottom:1px solid var(--ink);font-size:1.17rem;font-weight:750;letter-spacing:-.04em}
+.mark{width:32px;height:24px;background:var(--ember);clip-path:polygon(0 100%,0 75%,100% 75%,100% 100%,0 100%,0 60%,15% 60%,15% 35%,80% 35%,80% 60%,0 60%,0 23%,38% 23%,38% 0,63% 0,63% 23%,0 23%)}
+small,legend,thead{font:600 .77rem/1.5 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+header small{margin-left:auto}
+h1{font:normal clamp(2.3rem,5.8vw,4.5rem)/1.05 Georgia,serif;letter-spacing:-.05em;margin:.55em 0 .17em}
+h2,h3,p,dl{margin:0}
+h2{font-size:1.45rem;letter-spacing:-.03em}
+h2::first-letter{ text-transform:uppercase}
+h3{font-size:1.05rem;letter-spacing:-.015em}
+h3 small{float:right}
+p,dt,.bar span{color:var(--muted)}
+b,strong,dd,td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+fieldset{border:none;padding:0;min-width:0;margin:2rem 0 1.5rem}
+legend{padding:0 0 .6rem}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+label{display:inline-block;max-width:100%;padding:.7rem 1rem;border:1px solid var(--line);border-radius:6px;margin:0 .5rem .5rem 0;cursor:pointer;font-weight:600}
+label b{margin-right:.6rem;font-size:.85rem}
+label:hover{border-color:var(--ink)}
+input:focus-visible+label{outline:3px solid #a53a0b;outline-offset:3px}
+input:checked+label{color:white;background:var(--ink);border-color:var(--ink)}
+input:checked+label b{color:#ff9468}
+article{display:none}
+.context,.counts{justify-content:space-between;font-size:.9rem}
+.context{padding:.65rem 0 1rem}
+.charts,footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.charts section{background:#fffef9;padding:clamp(1rem,2vw,1.6rem);border:1px solid var(--line);border-radius:12px}
+strong{display:inline-block;font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.065em;line-height:1.3;margin:.14em 0 .25em}
+.bar,dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35rem .5rem;font-size:.92rem}
+.bar{margin-bottom:.85rem}
+.bar div{grid-column:1/-1;background:#efede5;border-radius:2px}
+.bar i{display:block;background:var(--ink);height:.85rem;border-radius:2px}
+.bar+.bar i{background:var(--ember)}
+.bar b,dd,td{text-align:right;margin:0}
+dl{border-top:1px solid var(--line);margin-top:1.3rem;padding-top:1rem}
+.counts{padding:1rem 0;gap:.6rem}
+aside{background:#ffecd8;border-left:4px solid var(--ember);padding:1rem}
+ul{margin:.3rem 0;padding-left:1.3rem}
+.ledger{color:var(--paper);background:var(--ink);border-radius:12px;padding:1.4rem clamp(.8rem,2vw,1.6rem)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+caption{text-align:left;font:1.7rem Georgia,serif;letter-spacing:-.02em;margin-bottom:.7rem}
+th{text-align:left;font-weight:550;width:52%}
+th,td{padding:.65rem 0}
+thead th:not(:first-child){width:24%;text-align:right}
+tbody tr{border-top:1px solid #57544b}
+tbody tr:last-child>*{padding-bottom:0}
+thead,tbody small{color:#d4cebf}
+tbody small{display:block;font-weight:400;letter-spacing:0;text-transform:none}
+td{font-size:1.2rem}
+footer{padding:1.6rem 0;font-size:.95rem}
+footer p{margin-top:.4rem}
+@media(max-width:760px){
+  .charts,footer{grid-template-columns:minmax(0,1fr)}
+  .context,header{gap:.4rem}
+  header small{font-size:.65rem}
+  table,td{font-size:.84rem} tbody small{font-size:.69rem}
+  label{display:block;margin-right:0}
+  dl{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+}
+@media print{
+  body{background:white;font-size:11pt}
+  main{width:100%}
+  input,legend,label{display:none}
+  article{display:block;break-inside:avoid}
+  article::before{content:attr(data-name);font-weight:bold}
+  .ledger,thead,tbody small{background:white;color:black}
+  .bar i{print-color-adjust:exact}
+  .charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+#s1:checked ~ #panel1 {display:block}#s2:checked ~ #panel2 {display:block}#s3:checked ~ #panel3 {display:block}#s4:checked ~ #panel4 {display:block}#s5:checked ~ #panel5 {display:block}</style></head><body><main>
+<header><span class="mark" aria-hidden="true"></span>Flamegraph Kit <small>Paired measurements</small></header>
+<h1>Performance comparison</h1>
+<p>Positive gains favor the candidate. Negative gains favor the baseline.</p>
+<fieldset><legend>Scenario</legend><input type="radio" name="scenario" id="s1" aria-controls="panel1" checked><label id="scenario1" for="s1"><b>01</b> events-1024-rows-4-categories</label><input type="radio" name="scenario" id="s2" aria-controls="panel2"><label id="scenario2" for="s2"><b>02</b> large-4096x64B-buffer8192-flush-no-fsync</label><input type="radio" name="scenario" id="s3" aria-controls="panel3"><label id="scenario3" for="s3"><b>03</b> small-16x64B-buffer8192-flush-no-fsync</label><input type="radio" name="scenario" id="s4" aria-controls="panel4"><label id="scenario4" for="s4"><b>04</b> batch-4096-keys-256-queries</label><input type="radio" name="scenario" id="s5" aria-controls="panel5"><label id="scenario5" for="s5"><b>05</b> tiny-4096-keys-1-queries</label><article data-name="01 · events-1024-rows-4-categories" id="panel1" aria-labelledby="scenario1">
+    <div class="context"><div><h2>latency <small>(ns)</small></h2>
+    <p>Lower is better · warm · win32 x64 Node v24.24.0</p></div>
+    <p>Before <b>parse per category</b> → After <b>parse once per row</b></p></div>
+    <div class="charts"><section><h3>Median <small>p50</small></h3><strong>+75.17%</strong> <small>gain</small><div class="bar"><span>Before</span><b>337,300 ns</b><div aria-hidden="true"><i style="width:100.000000%"></i></div></div><div class="bar"><span>After</span><b>83,750 ns</b><div aria-hidden="true"><i style="width:24.829529%"></i></div></div>
+    <dl><dt>After − before</dt><dd>-253,550 ns</dd>
+    <dt>95% delta interval</dt><dd>-255,500 to -251,950 ns</dd></dl></section><section><h3>95th percentile <small>p95</small></h3><strong>+69.77%</strong> <small>gain</small><div class="bar"><span>Before</span><b>386,400 ns</b><div aria-hidden="true"><i style="width:100.000000%"></i></div></div><div class="bar"><span>After</span><b>116,800 ns</b><div aria-hidden="true"><i style="width:30.227743%"></i></div></div>
+    <dl><dt>After − before</dt><dd>-269,600 ns</dd>
+    <dt>95% delta interval</dt><dd>-289,300 to -249,500 ns</dd></dl></section></div>
+    <p class="counts"><span><b>20</b> paired blocks</span>
+    <span><b>200</b> samples per side</span>
+    <span>Run order <b>10</b> AB · <b>10</b> BA</span></p>
+    </article><article data-name="02 · large-4096x64B-buffer8192-flush-no-fsync" id="panel2" aria-labelledby="scenario2">
+    <div class="context"><div><h2>latency <small>(ns)</small></h2>
+    <p>Lower is better · warm · Windows AMD64 CPython 3.13.17</p></div>
+    <p>Before <b>per-record</b> → After <b>batch-128</b></p></div>
+    <div class="charts"><section><h3>Median <small>p50</small></h3><strong>+51.39%</strong> <small>gain</small><div class="bar"><span>Before</span><b>554,700 ns</b><div aria-hidden="true"><i style="width:100.000000%"></i></div></div><div class="bar"><span>After</span><b>269,650 ns</b><div aria-hidden="true"><i style="width:48.611862%"></i></div></div>
+    <dl><dt>After − before</dt><dd>-285,050 ns</dd>
+    <dt>95% delta interval</dt><dd>-304,000 to -274,800 ns</dd></dl></section><section><h3>95th percentile <small>p95</small></h3><strong>+50.67%</strong> <small>gain</small><div class="bar"><span>Before</span><b>703,000 ns</b><div aria-hidden="true"><i style="width:100.000000%"></i></div></div><div class="bar"><span>After</span><b>346,800 ns</b><div aria-hidden="true"><i style="width:49.331437%"></i></div></div>
+    <dl><dt>After − before</dt><dd>-356,200 ns</dd>
+    <dt>95% delta interval</dt><dd>-431,000 to -217,800 ns</dd></dl></section></div>
+    <p class="counts"><span><b>20</b> paired blocks</span>
+    <span><b>200</b> samples per side</span>
+    <span>Run order <b>10</b> AB · <b>10</b> BA</span></p>
+    <p>Peak bytes · Before <b>388</b> → After <b>19,553</b></p></article><article data-name="03 · small-16x64B-buffer8192-flush-no-fsync" id="panel3" aria-labelledby="scenario3">
+    <div class="context"><div><h2>latency <small>(ns)</small></h2>
+    <p>Lower is better · warm · Windows AMD64 CPython 3.13.17</p></div>
+    <p>Before <b>per-record</b> → After <b>batch-128</b></p></div>
+    <div class="charts"><section><h3>Median <small>p50</small></h3><strong>+7.26%</strong> <small>gain</small><div class="bar"><span>Before</span><b>12,400 ns</b><div aria-hidden="true"><i style="width:100.000000%"></i></div></div><div class="bar"><span>After</span><b>11,500 ns</b><div aria-hidden="true"><i style="width:92.741935%"></i></div></div>
+    <dl><dt>After − before</dt><dd>-900 ns</dd>
+    <dt>95% delta interval</dt><dd>-950 to -650 ns</dd></dl></section><section><h3>95th percentile <small>p95</small></h3><strong>+0.7%</strong> <small>gain</small><div class="bar"><span>Before</span><b>14,200 ns</b><div aria-hidden="true"><i style="width:100.000000%"></i></div></div><div class="bar"><span>After</span><b>14,100 ns</b><div aria-hidden="true"><i style="width:99.295775%"></i></div></div>
+    <dl><dt>After − before</dt><dd>-100 ns</dd>
+    <dt>95% delta interval</dt><dd>-13,400 to 52,200 ns · Direction uncertain</dd></dl></section></div>
+    <p class="counts"><span><b>20</b> paired blocks</span>
+    <span><b>200</b> samples per side</span>
+    <span>Run order <b>10</b> AB · <b>10</b> BA</span></p>
+    <p>Peak bytes · Before <b>340</b> → After <b>2,497</b></p><aside><h3>Measurement limits</h3><ul><li>p95 interval includes zero. Direction uncertain.</li></ul></aside></article><article data-name="04 · batch-4096-keys-256-queries" id="panel4" aria-labelledby="scenario4">
+    <div class="context"><div><h2>latency <small>(ns)</small></h2>
+    <p>Lower is better · warm · Windows AMD64 CPython 3.13.17</p></div>
+    <p>Before <b>scan</b> → After <b>indexed</b></p></div>
+    <div class="charts"><section><h3>Median <small>p50</small></h3><strong>+98.75%</strong> <small>gain</small><div class="bar"><span>Before</span><b>4,243,900 ns</b><div aria-hidden="true"><i style="width:100.000000%"></i></div></div><div class="bar"><span>After</span><b>52,900 ns</b><div aria-hidden="true"><i style="width:1.246495%"></i></div></div>
+    <dl><dt>After − before</dt><dd>-4,191,000 ns</dd>
+    <dt>95% delta interval</dt><dd>-4,833,800 to -3,223,950 ns</dd></dl></section><section><h3>95th percentile <small>p95</small></h3><strong>+98.7%</strong> <small>gain</small><div class="bar"><span>Before</span><b>6,036,500 ns</b><div aria-hidden="true"><i style="width:100.000000%"></i></div></div><div class="bar"><span>After</span><b>78,600 ns</b><div aria-hidden="true"><i style="width:1.302079%"></i></div></div>
+    <dl><dt>After − before</dt><dd>-5,957,900 ns</dd>
+    <dt>95% delta interval</dt><dd>-6,285,000 to -5,490,000 ns</dd></dl></section></div>
+    <p class="counts"><span><b>20</b> paired blocks</span>
+    <span><b>200</b> samples per side</span>
+    <span>Run order <b>10</b> AB · <b>10</b> BA</span></p>
+    <p>Peak bytes · Before <b>1,276</b> → After <b>164,136</b></p></article><article data-name="05 · tiny-4096-keys-1-queries" id="panel5" aria-labelledby="scenario5">
+    <div class="context"><div><h2>latency <small>(ns)</small></h2>
+    <p>Lower is better · warm · Windows AMD64 CPython 3.13.17</p></div>
+    <p>Before <b>scan</b> → After <b>indexed</b></p></div>
+    <div class="charts"><section><h3>Median <small>p50</small></h3><strong>-71.33%</strong> <small>gain</small><div class="bar"><span>Before</span><b>15,000 ns</b><div aria-hidden="true"><i style="width:58.365759%"></i></div></div><div class="bar"><span>After</span><b>25,700 ns</b><div aria-hidden="true"><i style="width:100.000000%"></i></div></div>
+    <dl><dt>After − before</dt><dd>10,700 ns</dd>
+    <dt>95% delta interval</dt><dd>10,600 to 10,900 ns</dd></dl></section><section><h3>95th percentile <small>p95</small></h3><strong>-93.59%</strong> <small>gain</small><div class="bar"><span>Before</span><b>15,600 ns</b><div aria-hidden="true"><i style="width:51.655629%"></i></div></div><div class="bar"><span>After</span><b>30,200 ns</b><div aria-hidden="true"><i style="width:100.000000%"></i></div></div>
+    <dl><dt>After − before</dt><dd>14,600 ns</dd>
+    <dt>95% delta interval</dt><dd>12,400 to 16,100 ns</dd></dl></section></div>
+    <p class="counts"><span><b>20</b> paired blocks</span>
+    <span><b>200</b> samples per side</span>
+    <span>Run order <b>10</b> AB · <b>10</b> BA</span></p>
+    <p>Peak bytes · Before <b>124</b> → After <b>164,136</b></p></article></fieldset>
+<div class="ledger"><table><caption>Gains across scenarios</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">p50</th><th scope="col">p95</th></tr></thead>
+<tbody><tr><th scope="row">01 · events-1024-rows-4-categories<small>latency (ns)</small></th><td>+75.17%<small>Gain</small></td><td>+69.77%<small>Gain</small></td></tr><tr><th scope="row">02 · large-4096x64B-buffer8192-flush-no-fsync<small>latency (ns)</small></th><td>+51.39%<small>Gain</small></td><td>+50.67%<small>Gain</small></td></tr><tr><th scope="row">03 · small-16x64B-buffer8192-flush-no-fsync<small>latency (ns)</small></th><td>+7.26%<small>Gain</small></td><td>+0.7%<small>Uncertain</small></td></tr><tr><th scope="row">04 · batch-4096-keys-256-queries<small>latency (ns)</small></th><td>+98.75%<small>Gain</small></td><td>+98.7%<small>Gain</small></td></tr><tr><th scope="row">05 · tiny-4096-keys-1-queries<small>latency (ns)</small></th><td>-71.33%<small>Loss</small></td><td>-93.59%<small>Loss</small></td></tr></tbody></table></div>
+<footer><section><h3>What does the gain cost?</h3>
+<p>Check for losses in other scenarios and the tail. Compare memory, setup work and maintenance against your budget. Verify correctness before deciding.</p></section>
+<section><h3>Reading the intervals</h3><p>Bars start at zero and scale separately for each percentile. Intervals use paired block resampling. An interval covering zero leaves the direction uncertain. Results apply only to the workloads shown.</p></section></footer>
+</main></body></html>

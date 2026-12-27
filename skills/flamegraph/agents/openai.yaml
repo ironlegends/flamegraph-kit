@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flamegraph"
+  short_description: "Coordinate a measured performance investigation"
+  default_prompt: "Use $flamegraph to coordinate a measured performance investigation."

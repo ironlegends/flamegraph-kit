@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flamegraph Report"
+  short_description: "Compare paired measurements in a local HTML report"
+  default_prompt: "Use $flamegraph-report to turn these paired summaries into an offline HTML report and explain the trade-offs."

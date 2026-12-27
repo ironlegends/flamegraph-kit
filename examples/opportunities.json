@@ -1,0 +1,4 @@
+[
+  {"name":"sort","critical_ms":4,"calls":12000,"speedup":10},
+  {"name":"fetch","critical_ms":24,"calls":10000,"speedup":2}
+]

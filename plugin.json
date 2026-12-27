@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "flamegraph-kit",
+  "version": "1.0.0",
+  "description": "Profile application workloads, rank bottlenecks, compare paired benchmarks and report regressions.",
+  "author": {
+    "name": "ironlegends"
+  },
+  "homepage": "https://github.com/ironlegends/flamegraph-kit",
+  "repository": "https://github.com/ironlegends/flamegraph-kit",
+  "license": "MIT",
+  "keywords": [
+    "profiling",
+    "flamegraph",
+    "benchmarking",
+    "performance"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Flamegraph Kit",
+        "shortDescription": "Profile workloads and verify performance changes.",
+        "developerName": "ironlegends",
+        "websiteURL": "https://github.com/ironlegends/flamegraph-kit",
+        "logo": "./assets/icon.png",
+        "defaultPrompt": [
+          "Use Flamegraph Kit to identify the first bottleneck worth measuring."
+        ]
+      }
+    }
+  }
+}

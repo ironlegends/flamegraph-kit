@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1430"
+ width="1200" height="1430" role="img" aria-labelledby="title">
+<title id="title">Flame graph · 249 samples</title>
+<defs>
+<linearGradient id="c0" x2="0" y2="1"><stop stop-color="#ffe29a"/><stop offset="1" stop-color="#ffc456"/></linearGradient>
+<linearGradient id="c1" x2="0" y2="1"><stop stop-color="#ffcb78"/><stop offset="1" stop-color="#ffa449"/></linearGradient>
+<linearGradient id="c2" x2="0" y2="1"><stop stop-color="#ffa95d"/><stop offset="1" stop-color="#ff8948"/></linearGradient>
+<linearGradient id="c3" x2="0" y2="1"><stop stop-color="#ff9468"/><stop offset="1" stop-color="#f77241"/></linearGradient>
+</defs>
+<style>text{font-family:system-ui,sans-serif;fill:#2c1a11}g text{font:14px monospace;pointer-events:none}g:hover rect{fill:#fff0bc}</style>
+<rect width="1200" height="1430" fill="#fffcf6"/>
+<text x="28" y="44" font-size="28" font-weight="700">Flame graph</text>
+<text x="1172" y="44" font-size="22" text-anchor="end">249 samples</text>
+<text x="28" y="73" font-size="15">Width shows inclusive weight. Read from the bottom up.</text>
+<path d="M28 91H1172" stroke="#e6d8c2"/>
+<g><title>(root) · 249 samples (100.00%) · self 0 samples</title><rect x="28.0" y="1366" width="1144.0" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="36.0" y="1388">(root)</text>
+</g>
+<g><title>(anonymous) · 241 samples (96.79%) · self 0 samples</title><rect x="28.0" y="1332" width="1107.2449799196788" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="36.0" y="1354">(anonymous)</text>
+</g>
+<g><title>executeUserEntryPoint · 241 samples (96.79%) · self 0 samples</title><rect x="28.0" y="1298" width="1107.2449799196788" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="36.0" y="1320">executeUserEntryPoint</text>
+</g>
+<g><title>resolveMainPath · 1 samples (0.40%) · self 0 samples</title><rect x="28.0" y="1264" width="4.594377510040161" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(anonymous) · 1 samples (0.40%) · self 0 samples</title><rect x="28.0" y="1230" width="4.594377510040161" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>toRealPath · 1 samples (0.40%) · self 0 samples</title><rect x="28.0" y="1196" width="4.594377510040161" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>realpathSync · 1 samples (0.40%) · self 0 samples</title><rect x="28.0" y="1162" width="4.594377510040161" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>splitRoot · 1 samples (0.40%) · self 0 samples</title><rect x="28.0" y="1128" width="4.594377510040161" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>SideEffectFreeRegExpPrototypeExec · 1 samples (0.40%) · self 0 samples</title><rect x="28.0" y="1094" width="4.594377510040161" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>getInternalGlobal · 1 samples (0.40%) · self 0 samples</title><rect x="28.0" y="1060" width="4.594377510040161" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>runInNewContext · 1 samples (0.40%) · self 0 samples</title><rect x="28.0" y="1026" width="4.594377510040161" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>createContext · 1 samples (0.40%) · self 1 samples</title><rect x="28.0" y="992" width="4.594377510040161" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>wrapModuleLoad · 240 samples (96.39%) · self 0 samples</title><rect x="32.59437751004016" y="1264" width="1102.6506024096386" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="40.59437751004016" y="1286">wrapModuleLoad</text>
+</g>
+<g><title>(anonymous) · 240 samples (96.39%) · self 0 samples</title><rect x="32.59437751004016" y="1230" width="1102.6506024096386" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="40.59437751004016" y="1252">(anonymous)</text>
+</g>
+<g><title>(anonymous) · 240 samples (96.39%) · self 0 samples</title><rect x="32.59437751004016" y="1196" width="1102.6506024096386" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="40.59437751004016" y="1218">(anonymous)</text>
+</g>
+<g><title>(anonymous) · 240 samples (96.39%) · self 0 samples</title><rect x="32.59437751004016" y="1162" width="1102.6506024096386" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="40.59437751004016" y="1184">(anonymous)</text>
+</g>
+<g><title>(anonymous) · 240 samples (96.39%) · self 0 samples</title><rect x="32.59437751004016" y="1128" width="1102.6506024096386" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="40.59437751004016" y="1150">(anonymous)</text>
+</g>
+<g><title>(anonymous) · 240 samples (96.39%) · self 0 samples</title><rect x="32.59437751004016" y="1094" width="1102.6506024096386" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="40.59437751004016" y="1116">(anonymous)</text>
+</g>
+<g><title>require · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="1060" width="9.188755020080322" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(anonymous) · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="1026" width="9.188755020080322" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>wrapModuleLoad · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="992" width="9.188755020080322" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(anonymous) · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="958" width="9.188755020080322" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>loadBuiltinWithHooks · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="924" width="9.188755020080322" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>loadBuiltinModule · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="890" width="9.188755020080322" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>compileForPublicLoader · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="856" width="9.188755020080322" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>compileForInternalLoader · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="822" width="9.188755020080322" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(anonymous) · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="788" width="9.188755020080322" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>requireBuiltin · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="754" width="9.188755020080322" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>compileForInternalLoader · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="720" width="9.188755020080322" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(anonymous) · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="686" width="9.188755020080322" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>requireBuiltin · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="652" width="9.188755020080322" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>compileForInternalLoader · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="618" width="9.188755020080322" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(anonymous) · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="584" width="9.188755020080322" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>requireBuiltin · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="550" width="9.188755020080322" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>compileForInternalLoader · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="516" width="9.188755020080322" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(anonymous) · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="482" width="9.188755020080322" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>refresh · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="448" width="9.188755020080322" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>getStderr · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="414" width="9.188755020080322" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>createWritableStdioStream · 2 samples (0.80%) · self 0 samples</title><rect x="32.59437751004016" y="380" width="9.188755020080322" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>Socket · 1 samples (0.40%) · self 0 samples</title><rect x="32.59437751004016" y="346" width="4.594377510040161" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>Duplex · 1 samples (0.40%) · self 0 samples</title><rect x="32.59437751004016" y="312" width="4.594377510040161" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>WritableState · 1 samples (0.40%) · self 0 samples</title><rect x="32.59437751004016" y="278" width="4.594377510040161" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>getHighWaterMark · 1 samples (0.40%) · self 1 samples</title><rect x="32.59437751004016" y="244" width="4.594377510040161" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>requireBuiltin · 1 samples (0.40%) · self 0 samples</title><rect x="37.18875502008032" y="346" width="4.594377510040161" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>compileForInternalLoader · 1 samples (0.40%) · self 0 samples</title><rect x="37.18875502008032" y="312" width="4.594377510040161" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(anonymous) · 1 samples (0.40%) · self 0 samples</title><rect x="37.18875502008032" y="278" width="4.594377510040161" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>requireBuiltin · 1 samples (0.40%) · self 0 samples</title><rect x="37.18875502008032" y="244" width="4.594377510040161" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>compileForInternalLoader · 1 samples (0.40%) · self 0 samples</title><rect x="37.18875502008032" y="210" width="4.594377510040161" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(anonymous) · 1 samples (0.40%) · self 0 samples</title><rect x="37.18875502008032" y="176" width="4.594377510040161" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>requireBuiltin · 1 samples (0.40%) · self 0 samples</title><rect x="37.18875502008032" y="142" width="4.594377510040161" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>compileForInternalLoader · 1 samples (0.40%) · self 1 samples</title><rect x="37.18875502008032" y="108" width="4.594377510040161" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>run · 238 samples (95.58%) · self 0 samples</title><rect x="41.78313253012048" y="1060" width="1093.4618473895582" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="49.78313253012048" y="1082">run</text>
+</g>
+<g><title>observe · 238 samples (95.58%) · self 0 samples</title><rect x="41.78313253012048" y="1026" width="1093.4618473895582" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="49.78313253012048" y="1048">observe</text>
+</g>
+<g><title>deepStrictEqual · 1 samples (0.40%) · self 0 samples</title><rect x="41.78313253012048" y="992" width="4.594377510040161" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>isDeepStrictEqual · 1 samples (0.40%) · self 0 samples</title><rect x="41.78313253012048" y="958" width="4.594377510040161" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>detectCycles · 1 samples (0.40%) · self 0 samples</title><rect x="41.78313253012048" y="924" width="4.594377510040161" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>innerDeepEqual · 1 samples (0.40%) · self 1 samples</title><rect x="41.78313253012048" y="890" width="4.594377510040161" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>get · 1 samples (0.40%) · self 1 samples</title><rect x="46.377510040160644" y="992" width="4.594377510040161" height="33" rx="3" fill="url(#c0)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>repeated · 236 samples (94.78%) · self 236 samples</title><rect x="50.971887550200805" y="992" width="1084.2730923694778" height="33" rx="3" fill="url(#c2)" stroke="#fffcf6" stroke-width=".65"/>
+<text x="58.971887550200805" y="1014">repeated</text>
+</g>
+<g><title>(garbage collector) · 6 samples (2.41%) · self 6 samples</title><rect x="1135.2449799196788" y="1332" width="27.566265060240966" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(idle) · 1 samples (0.40%) · self 1 samples</title><rect x="1162.8112449799196" y="1332" width="4.594377510040161" height="33" rx="3" fill="url(#c1)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+<g><title>(program) · 1 samples (0.40%) · self 1 samples</title><rect x="1167.4056224899598" y="1332" width="4.594377510040161" height="33" rx="3" fill="url(#c3)" stroke="#fffcf6" stroke-width=".65"/>
+</g>
+</svg>

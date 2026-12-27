@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flamegraph Optimize"
+  short_description: "Profile runtime hotspots and test performance trade-offs"
+  default_prompt: "Use $flamegraph-optimize to test one reversible change against a measured baseline."

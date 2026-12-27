@@ -1,9 +1,9 @@
 ---
-name: runtime-optimizer
+name: flamegraph
 description: Use when profiling slow application code, interpreting flame graphs, prioritizing runtime hotspots, or validating latency, throughput, CPU, memory, allocation, disk or network trade-offs. Includes performance regressions and parallel optimization experiments. For build, test or CI speed alone, prefer engineering-optimizer when available.
 ---
 
-# Runtime Optimizer
+# Flamegraph Kit
 
 Optimize the critical path under a stated workload. A target such as “10×” is a hypothesis. Accept a smaller useful gain, a rejection, or insufficient evidence.
 
@@ -15,7 +15,7 @@ Optimize the critical path under a stated workload. A target such as “10×” 
 
 ## Locate and rank
 
-Read [Profiling](references/profiling.md) for OS tools, capture recipes and flame graph interpretation. Pair sampled stacks with request traces, counters and a baseline outside the profiler. Verify symbols and attribution. A wide CPU frame may be irrelevant to elapsed time.
+Use flamegraph-profile when available to select a capture tool, render stacks and inspect weights. Use flamegraph-prioritize to check the ranking. Without them, sample the owned process with matching symbols and verify inclusive and exclusive costs against the source. Pair sampled stacks with request traces, counters and a baseline outside the profiler. Verify symbols and attribution. A wide CPU frame may be irrelevant to elapsed time.
 
 Estimate per-call savings on the critical path as `affected time × (1 − 1/local speedup)`. If the serial fraction is f, the estimated overall speedup is `1 / (1 − f + f/local speedup)`. State assumptions. Revisit queueing and contention under load.
 
@@ -31,7 +31,7 @@ One coordinator resolves overlaps, checks each candidate against A, then measure
 
 ## Decide and report
 
-Follow [Measurement and decisions](references/measurement.md) for paired blocks, regression checks and the optional local comparator. See [Measured examples](references/examples.md) for a reproducible win and a loss from the same patch.
+Use flamegraph-optimize for an authorized change, flamegraph-benchmark for paired trials, flamegraph-regression for explicit budgets and flamegraph-report for an offline comparison. Load only the stages needed. If used alone, alternate adjacent A/B and B/A blocks under equivalent conditions, keep failures, check outputs and resample complete independent pairs. Require the interval to support a useful gain and stay inside the p95 budget. A faster median cannot cancel a breached tail limit.
 
 | Evidence | Decision |
 | --- | --- |

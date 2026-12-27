@@ -5,3 +5,8 @@ __pycache__/
 *.etl
 *.trace/
 perf.data*
+*.cpuprofile
+*.folded
+/run/
+/trial/
+*.summary.json

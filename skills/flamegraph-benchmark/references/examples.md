@@ -1,4 +1,4 @@
-# One change, two outcomes
+# A faster batch, a slower single lookup
 
 The workload filters integer queries against 4,096 keys and preserves query order and duplicates. A scans a list. B builds a set inside **each** measured call and probes it. Key construction and output checking are outside timing. The tiny workload queries the last key once. The batch contains 256 deterministic mixed hits and misses.
 

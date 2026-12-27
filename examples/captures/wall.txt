@@ -1,0 +1,5 @@
+pipeline;encode 9309100
+pipeline;file;read 221200
+pipeline;file;write 233900
+pipeline;generate 6806900
+pipeline;sort 13533200
