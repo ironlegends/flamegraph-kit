@@ -2,6 +2,8 @@
 
 Run from the repository root. Use a fresh output directory and keep one benchmark active at a time. The recorded examples use synthetic inputs. They contain no production traces.
 
+For the [interactive flame graph](https://ironlegends.github.io/flamegraph-kit/), see the [sales report example](sales/). Its two CPU captures show where the work went. A separate run timed 10,000 reports per version. To refresh the site data from these results and the three examples in `volume.json`, run `node scripts/site-data.cjs`.
+
 ## Capture and rank
 
 [The pipeline](../skills/flamegraph-profile/scripts/profile_workload.py) generates, sorts and encodes 20,000 integers. It then writes and reads them back. Over eight rounds the timed phases took 30.1043 ms. Sorted by [elapsed time](captures/wall.txt), the first investigation would be the sort.

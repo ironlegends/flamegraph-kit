@@ -1,56 +1,59 @@
-const byId = id => document.getElementById(id)
-const buttons = document.querySelectorAll('[data-case]')
-// Median microseconds from the paired latency trials. Totals are from the separate volume run.
-const scenarios = {
-  events: [337.3, 83.75, 'Parse per category', 'Parse once per row',
-    'Pass on latency. Parsing each event once also cuts p95 from 386.4 to 116.8 µs.'],
-  'io-large': [554.7, 269.65, 'Write each record', 'Group up to 128 records',
-    'Pass. Grouping records cuts Python write calls from 4,096 to 32. The output stays byte-for-byte identical.'],
-  'io-small': [12.4, 11.5, 'Write each record', 'Group up to 128 records',
-    'Hold. The median falls, but the p95 interval still allows a 52.2 µs slowdown. The volume run also saw long stalls.'],
-  batch: [4243.9, 52.9, 'List scan', 'Build set + probe',
-    'Reject under the memory limit. The set saves 4.19 ms per batch, but its 164,136-byte traced peak exceeds 128 KiB.'],
-  tiny: [15, 25.7, 'List scan', 'Build set + probe',
-    'Reject. Rebuilding the set for one lookup adds 10.7 µs to the median. The scan wins on both latency and traced peak memory.']
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s))
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const ease=[.21,.78,.23,1]
+const motions=new Map()
+function enter(el,delay=0,offset=8){
+  motions.get(el)?.cancel()
+  if(reduce.matches)return
+  const animation=Motion.animate(el,{opacity:[.15,1],transform:['translateY('+offset+'px)','translateY(0px)']},{duration:.43,delay,ease})
+  motions.set(el,animation)
 }
-const totals = {"events":[3469750400,876340900],"io-large":[5839458600,2742029200],"io-small":[2258515900,1884383200],"batch":[27512158800,314847900],"tiny":[154125500,269080600]}
-let selected = 'events'
-function updateVolume() {
-  const n = Number(byId('calls').value)
-  const [a, b] = totals[selected]
-  const delta = (a - b) / 1e9 * (n / 10000)
-  byId('saving').textContent = Math.abs(delta).toLocaleString('en-US', {minimumFractionDigits: 3, maximumFractionDigits: 3}) + ' s ' + (delta >= 0 ? 'saved' : 'added')
-  byId('method').textContent = n === 10000
-    ? 'Separate timed run · 10,000 calls per method.'
-    : 'At the same mean time per call as the 10,000-call run. Workload and concurrency held constant.'
+const {cases}=evidence
+const seconds=n=>n.toFixed(3)+' s'
+const stories={
+  events:['For 1,024 events, the counter made 4,096 reads. It went through the whole list again for each category.','One trip through the list was enough. All four totals stayed the same.'],
+  'io-large':['The program made a separate write for each of 4,096 records.','Saving 128 records at a time took just 32 writes. The file was identical. It used more memory but stayed within the limit.'],
+  batch:['The program searched the same list 256 times. Each search started at the beginning.','An index sped up the searches but used too much memory. With this memory limit, keep the original version.']
 }
-byId('calls').addEventListener('change', updateVolume)
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    selected = button.dataset.case
-    const [before, after, a, b, verdict] = scenarios[selected]
-    for (const option of buttons) option.setAttribute('aria-pressed', String(option === button))
-    const time = x => x.toLocaleString('en-US', {minimumFractionDigits: 1}) + ' µs'
-    byId('baseline').textContent = a
-    byId('candidate').textContent = b
-    byId('scan').textContent = time(before)
-    byId('index').textContent = time(after)
-    byId('a').style.width = 100 * before / Math.max(before, after) + '%'
-    byId('b').style.width = 100 * after / Math.max(before, after) + '%'
-    byId('gain').textContent = Math.abs(100 * (after / before - 1)).toFixed(2) + (after > before ? '% more time' : '% less time')
-    byId('detail').textContent = verdict
-    updateVolume()
-  })
-}
-byId('copy').addEventListener('click', async event => {
-  const button = event.currentTarget
-  const command = document.querySelector('code')
-  try {
-    await navigator.clipboard.writeText(command.textContent)
-    button.textContent = 'Copied'
-  } catch {
-    window.getSelection().selectAllChildren(command)
-    button.textContent = 'Selected'
+let current,barMotion
+function showCase(key,initial=false){
+  if(current===key)return
+  current=key
+  for(const b of $$('[data-case]'))b.setAttribute('aria-pressed',String(b.dataset.case===key))
+  const {before,after,saved}=cases[key]
+  const [beforeText,afterText]=stories[key]
+  $('#story').innerHTML='<h3>'+saved.toFixed(2)+' s saved</h3><p>'+beforeText+'</p><p>'+afterText+'</p>'
+  $('#beforeTime').textContent=seconds(before)
+  $('#afterTime').textContent=seconds(after)
+  const value=after/before
+  barMotion?.stop()
+  if(reduce.matches||initial)$('#afterBar').style.transform='scaleX('+value+')'
+  else{
+    const from=$('#afterBar').getBoundingClientRect().width/$('#beforeBar').getBoundingClientRect().width
+    barMotion=Motion.animate(from,value,{duration:.56,ease,onUpdate:n=>$('#afterBar').style.transform='scaleX('+n+')'})
+    enter($('#story'));enter($('#afterTime'),0,4);enter($('#beforeTime'),0,4)
   }
-  setTimeout(() => { button.textContent = 'Copy' }, 1800)
+}
+for(const b of $$('[data-case]'))b.onclick=()=>showCase(b.dataset.case)
+showCase('batch',true)
+if(!reduce.matches){
+  enter($('.intro'),0,13)
+  enter($('#finding'),.14,12)
+
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){
+      reveal.unobserve(entry.target)
+      enter(entry.target,0,13)
+    }
+  },{threshold:.12})
+  for(const part of $$('.timings,#story,.setup,.installArt'))reveal.observe(part)
+}
+reduce.addEventListener('change',()=>{
+  if(reduce.matches){
+    for(const control of motions.values())control.cancel()
+    barMotion?.stop()
+    const trial=cases[current]
+    $('#afterBar').style.transform='scaleX('+trial.after/trial.before+')'
+  }
 })

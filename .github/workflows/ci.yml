@@ -21,7 +21,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -B -X utf8 -m unittest discover -s tests -v
-      - run: node --test examples/events.test.cjs
+      - run: node --test examples/events.test.cjs examples/sales/sales.test.cjs
+      - run: node scripts/site-data.cjs --check
       - run: python -I -B kit.py profile --input skills/flamegraph-profile/examples/workload.json --out run
       - run: python -I -B kit.py render run/wall.folded --out run/wall.svg --unit "elapsed ns"
       - run: python -I -B install.py --dest trial
